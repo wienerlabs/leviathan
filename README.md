@@ -118,11 +118,11 @@ The published tolerance band is, by construction, the adversary's undetectable b
 The network substrate is a fork of PsycheFoundation/nousnet (Apache-2.0) at [wienerlabs/leviathan-net](https://github.com/wienerlabs/leviathan-net), carrying the layer upstream designed but left unimplemented: bonds, replay audits, slashing.
 
 - 1.1 Fork bootstrap: mirror live, chain-side crates compile clean, upstream memnet suite 14/14 with no validator
-- 1.2 Code map: docs/CODEMAP.md; the hooks upstream left open for this layer mapped at file:line (the verifier dispatch, the Ejected state, the slashed counter), bond attach points locked
+- 1.2 Code map: docs/CODEMAP.md; the hooks upstream left open for this layer mapped at file:line (the verifier dispatch, the Ejected state no path set, the slashed counter no program read), bond attach points locked
 - 1.3 Devnet deployment under our own program IDs (since replaced; see below for the current ones)
 - 1.4 Bonded participation in the treasurer: deposit, challenge-window withdraw, and settlement that forfeits slashed collateral into the run vault
 - 1.5 Audit lottery: verifier-to-target assignments derived from the round seed, deterministic and replayable, scaling with verification_percent
-- 1.6 Dispute and slash: the coordinator's slashed counter, which upstream reserved for this layer, now has a live producer feeding the treasurer settlement
+- 1.6 Dispute and slash: the coordinator's slashed counter, which no upstream program read, now has a live producer feeding the treasurer settlement
 - 1.7 Aggregation holds in the SparseLoCo transport domain: the coalition is rejected even harder under 2% compression
 - 1.8 Verifier core: tolerance-band replay separates 1% cross-hardware drift from every attack class, zero honest false positives
 - 1.9 Training swarm on live devnet: the client builds against the NousResearch tch fork (PyTorch 2.9.1) and trains a real Nano-Llama on MPS for a full epoch (17 rounds, DisTrO gradients over iroh, Join/Witness/Tick transactions), coordinated by our devnet coordinator
