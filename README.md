@@ -15,7 +15,7 @@ Every live network picked one column. Nobody picked both:
 | | Verification guarantees | Live economics (bonds, slashing) |
 |---|---|---|
 | Bittensor training subnets | scoring gates, admitted gaps | emissions only, no bonds |
-| Nous Psyche | witness liveness, verifier is a `todo!()` | no stake, dead slash code, whitelist |
+| Nous Psyche | witness liveness, verifier role left open upstream | no stake, slashing designed but not yet wired, permissioned join |
 | Gensyn Verde | strong, FP32 single-GPU determinism | pre-mainnet |
 | OVIG | tolerance-band replay audits | paper, not a network |
 | Leviathan | OVIG-style replay audits | bonds sized (1-p)/p, live slashing |
@@ -118,11 +118,11 @@ The published tolerance band is, by construction, the adversary's undetectable b
 The network substrate is a fork of PsycheFoundation/nousnet (Apache-2.0) at [wienerlabs/leviathan-net](https://github.com/wienerlabs/leviathan-net), carrying the layer upstream designed but left unimplemented: bonds, replay audits, slashing.
 
 - 1.1 Fork bootstrap: mirror live, chain-side crates compile clean, upstream memnet suite 14/14 with no validator
-- 1.2 Code map: docs/CODEMAP.md; dead code confirmed at file:line (verifier dispatch is a todo, Ejected never set, slashed never read), bond attach points locked
+- 1.2 Code map: docs/CODEMAP.md; the hooks upstream left open for this layer mapped at file:line (the verifier dispatch, the Ejected state no path set, the slashed counter no program read), bond attach points locked
 - 1.3 Devnet deployment under our own program IDs (since replaced; see below for the current ones)
 - 1.4 Bonded participation in the treasurer: deposit, challenge-window withdraw, and settlement that forfeits slashed collateral into the run vault
 - 1.5 Audit lottery: verifier-to-target assignments derived from the round seed, deterministic and replayable, scaling with verification_percent
-- 1.6 Dispute and slash: the coordinator's slashed counter that upstream wrote but no program read now has a live producer feeding the treasurer settlement
+- 1.6 Dispute and slash: the coordinator's slashed counter, which no upstream program read, now has a live producer feeding the treasurer settlement
 - 1.7 Aggregation holds in the SparseLoCo transport domain: the coalition is rejected even harder under 2% compression
 - 1.8 Verifier core: tolerance-band replay separates 1% cross-hardware drift from every attack class, zero honest false positives
 - 1.9 Training swarm on live devnet: the client builds against the NousResearch tch fork (PyTorch 2.9.1) and trains a real Nano-Llama on MPS for a full epoch (17 rounds, DisTrO gradients over iroh, Join/Witness/Tick transactions), coordinated by our devnet coordinator
@@ -180,7 +180,7 @@ Phase 0: the proof that the security economics survive contact with real transfo
 | `docs/RETRO_REHEARSAL.md` | pilot retro and 1B go/no-go from checked-in telemetry (issue #3) |
 | `docs/TOKENOMICS.md` | PoG emission, treasury, $LEVI supply and locks (issue #6) |
 | `docs/COMMITTEE_ECONOMICS.md` | committee size, quorum and the bond that verifier pay forces (leviathan-net#4) |
-| `docs/CODEMAP.md` | file:line map of the nousnet fork and its dead code |
+| `docs/CODEMAP.md` | file:line map of the nousnet fork and the hooks this layer builds on |
 | `docs/AUDIT_PREP.md`, `docs/LEGAL_BRIEFING.md` | external audit scope (issue #4) and the fact packet for counsel (issue #5) |
 | `docs/ops/` | kill-switch alerts and on-call runbook (issue #9) |
 | `docs/launch/` | mainnet deploy, genesis checklist, public disclosures |
